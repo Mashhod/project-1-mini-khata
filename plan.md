@@ -34,7 +34,7 @@
 - `addCustomer({ name, phone, limit })` (R1, R2/R1 amount rule for limit, R6):
   - Validates required fields (name, phone, limit present/non-empty).
   - Validates name is alphabetic text (allowing spaces between words) per spec edge case; trims input.
-  - Validates phone is numeric/expected format (spec notes `0300-1` format; must accept test value `0300-1` and `0300-2`). **Open question:** spec says "format and length `0300-1`" which is ambiguous; plan assumes phone must be a non-empty string matching the project’s accepted format and must accept the test format (`0300-1`).
+  - Validates phone is exactly 4 digits, a dash, then 1 digit (`^\d{4}-\d$`, e.g. `0300-1`). Confirmed with the client; accepts the test values `0300-1` and `0300-2`.
   - Validates limit is a whole rupee number > 0 (integer, not 0/negative/decimal).
   - Refuses duplicate phone (R1).
   - On success stores customer with empty transactions.

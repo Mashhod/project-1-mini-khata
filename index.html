@@ -1,8 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Mini Khata</title>
+  <style>
+    body { font: 16px Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 14px; }
+    #message { padding: 8px 12px; border-radius: 5px; min-height: 1.2em; }
+    #message.ok { background: #dff3e6; }
+    #message.error { background: #fbe0dc; }
+    #customers li { margin: 6px 0; }
+    form div { margin: 8px 0; }
+    label { display: block; font-weight: bold; }
+    input, select, button { font: inherit; padding: 6px; }
+  </style>
+</head>
 <body>
   <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <p id="message"></p>
+
+  <h2>Add customer</h2>
+  <form id="customer-form">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" type="text" autocomplete="off">
+    </div>
+    <div>
+      <label for="phone">Phone (like 0300-1)</label>
+      <input id="phone" type="text" autocomplete="off">
+    </div>
+    <div>
+      <label for="limit">Udhaar limit (Rs)</label>
+      <input id="limit" type="number" step="any" autocomplete="off">
+    </div>
+    <button type="submit">Add customer</button>
+  </form>
+
+  <h2>Customers</h2>
+  <ul id="customers"></ul>
+
+  <h2>Add udhaar</h2>
+  <form id="udhaar-form">
+    <div>
+      <label for="udhaar-customer">Customer</label>
+      <select id="udhaar-customer"></select>
+    </div>
+    <div>
+      <label for="udhaar-amount">Amount (Rs)</label>
+      <input id="udhaar-amount" type="number" step="any" autocomplete="off">
+    </div>
+    <div>
+      <label for="udhaar-date">Date</label>
+      <input id="udhaar-date" type="date">
+    </div>
+    <button type="submit">Add udhaar</button>
+  </form>
+
+  <h2>Receive payment</h2>
+  <form id="payment-form">
+    <div>
+      <label for="payment-customer">Customer</label>
+      <select id="payment-customer"></select>
+    </div>
+    <div>
+      <label for="payment-amount">Amount (Rs)</label>
+      <input id="payment-amount" type="number" step="any" autocomplete="off">
+    </div>
+    <div>
+      <label for="payment-date">Date</label>
+      <input id="payment-date" type="date">
+    </div>
+    <button type="submit">Receive payment</button>
+  </form>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

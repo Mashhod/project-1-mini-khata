@@ -30,7 +30,7 @@ Built for a shopkeeper in Karachi so they can digitally track customer credit (`
 - The amount a customer is repaying might be greater than their current balance, in which case an "invalid amount" message should be shown.
 - Someone might enter empty spaces or special characters in the name field; it should accept only alphabetic text, and if anything else is entered, show an "invalid field" message.
 - The shopkeeper might enter phone number or amount in another data type, but the fields should accept only numeric data.
-- The shopkeeper might enter any phone number length or format; validate it and show a message if it does not match the format and length `0300-1`.
+- The shopkeeper might enter any phone number length or format; validate it and show a message if it is not exactly 4 digits, a dash, then 1 digit (like `0300-1`).
 - If a customer's balance is 0, `getBalance` should show a message that this customer has no balance.
 
 ## Not included
