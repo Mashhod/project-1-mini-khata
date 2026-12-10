@@ -39,3 +39,4 @@ Built for a shopkeeper in Karachi so they can digitally track customer credit (`
 
 ## Change log
 - Version 1: first version
+- Version 2: UI restyle only (new `styles.css`, restructured `index.html`). No rule or feature changes; `ui.js`, `logic.js` and the test files are untouched.
